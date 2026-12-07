@@ -102,7 +102,12 @@ const NowPlaying: React.FC = () => {
   }
 
   if (isError) {
-    return null;
+    return (
+      <NotPlayingContainer>
+        <MusicNote size={20} weight="fill" />
+        <NotPlayingText>Couldn't reach Spotify right now</NotPlayingText>
+      </NotPlayingContainer>
+    );
   }
 
   if (!track?.isPlaying) {
